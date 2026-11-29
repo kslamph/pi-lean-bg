@@ -33,6 +33,18 @@ Or add `"npm:pi-lean-bg"` to `packages` in `~/.pi/agent/settings.json`.
 - **Clean shutdown**: real session exits terminate all running task process groups.
 - **Footer status**: shows running/finished task counts and `Shift↓` in the status line; refreshes every second while tasks are active and clears when idle.
 
+## Prompt Footprint
+
+| Item | Chars | ≈Tokens |
+|---|---:|---:|
+| `bg_run` schema (desc + params + guidelines) | 930 | ~330 |
+| `bg_logs` schema | 500 | ~180 |
+| `bg_status` schema | 278 | ~100 |
+| `bg_kill` schema | 271 | ~95 |
+| 4 lines in `<tools>` section of system prompt | 256 | ~90 |
+| 2 `promptGuidelines` lines in `<rules>` | 229 | ~80 |
+| **Total** | **2,464** | **~850–900** |
+
 ## License
 
 MIT
