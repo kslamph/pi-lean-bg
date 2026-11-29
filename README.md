@@ -29,6 +29,7 @@ Or add `"npm:pi-lean-bg"` to `packages` in `~/.pi/agent/settings.json`.
 
 - **Logs**: written to `.pi/tasks/<session>-<pid>/<id>.log` with a 20 MiB cap (override via `PI_BG_MAX_OUTPUT_BYTES`) and `fsync` on completion.
 - **Reload survival**: tasks started with `surviveReload: true` (or `/bg --survive-reload`) stay running across Pi `/reload`, reattach to the new extension instance, and flush any notifications that completed during the reload window.
+- **Persistent-PTY hosts (Orca, tmux, screen)**: when Pi runs inside a host that keeps the PTY process alive across UI close, reopen, or app updates (such as Orca's PTY daemon or `tmux`), running tasks, logs, the `Shift+Down` dock, and completion wake-ups continue seamlessly when you reattach.
 - **Clean shutdown**: real session exits terminate all running task process groups.
 - **Footer status**: shows running/finished task counts and `Shift↓` in the status line; refreshes every second while tasks are active and clears when idle.
 
