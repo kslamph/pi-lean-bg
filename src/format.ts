@@ -43,7 +43,8 @@ export function formatStatusLine(task: BgTaskSnapshot, now = Date.now()): string
 	const exit = task.exitCode !== null ? ` exit=${task.exitCode}` : '';
 	const reload = task.surviveReload ? ' [reload]' : '';
 	const err = task.error ? ` — ${task.error}` : '';
-	return `${task.id} [${task.status}${exit}] "${task.name}" (${taskDuration(task, now)}, ${formatBytes(task.outputBytes)})${reload} · ${task.outputPath}${err}`;
+	const wake = task.status === 'running' && task.notify === 'wake' ? ' · completion will wake you; don\'t poll' : '';
+	return `${task.id} [${task.status}${exit}] "${task.name}" (${taskDuration(task, now)}, ${formatBytes(task.outputBytes)})${reload} · ${task.outputPath}${err}${wake}`;
 }
 
 export function formatStatusList(tasks: BgTaskSnapshot[], now = Date.now()): string {
