@@ -228,10 +228,7 @@ export class TaskRegistry {
 
 	async stopTask(idOrPrefix: string, kind: KillKind = 'user', reason?: string): Promise<BgTaskSnapshot> {
 		const task = this.resolveTask(idOrPrefix);
-		if (task.status !== 'running') {
-			throw new Error(`Task "${task.name}" (${task.id}) is already ${task.status}, not running.`);
-		}
-		await this.stopTaskRecord(task, kind, reason);
+		if (task.status === 'running') await this.stopTaskRecord(task, kind, reason);
 		return snapshotTask(task);
 	}
 

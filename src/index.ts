@@ -408,10 +408,15 @@ export default function bgTaskExtension(pi: ExtensionAPI): void {
 		parameters: BgKillParams,
 		async execute(_toolCallId, params, _signal, _onUpdate, ctx) {
 			currentCtx = ctx;
+			const was = registry.resolveTask(params.taskId).status;
 			const task = await registry.stopTask(params.taskId, 'user');
 			updateUi(ctx);
+			const text =
+				was === 'running'
+					? `Stopped "${task.name}" (${task.id}). Output: ${task.outputPath}`
+					: `Already ${task.status} (exit=${task.exitCode ?? 'null'}): "${task.name}" (${task.id}). Output: ${task.outputPath}`;
 			return {
-				content: [{ type: 'text', text: `Stopped "${task.name}" (${task.id}). Output: ${task.outputPath}` }],
+				content: [{ type: 'text', text }],
 				details: task,
 			};
 		},
