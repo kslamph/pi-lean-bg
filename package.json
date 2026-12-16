@@ -1,6 +1,6 @@
 {
 	"name": "pi-lean-bg",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "Lean background shell task runner for Pi with Shift+Down dock and reload survival",
 	"author": "kslamph",
 	"repository": {
