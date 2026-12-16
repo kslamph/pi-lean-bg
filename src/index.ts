@@ -389,8 +389,9 @@ export default function bgTaskExtension(pi: ExtensionAPI): void {
 				maxBytes: params.maxBytes ?? DEFAULT_LOG_BYTES,
 				tail: params.tail ?? true,
 			});
+			const exit = task.exitCode !== null ? ` exit=${task.exitCode}` : '';
 			const wake = task.status === 'running' && task.notify === 'wake' ? ' · completion will wake you; don\'t poll' : '';
-			const header = `${task.name} (${task.id}) [${task.status}]${wake} · showing ${formatBytes(logs.readBytes)} / ${formatBytes(logs.totalBytes)}${logs.truncated ? ` (truncated; full log: ${task.outputPath})` : ''}`;
+			const header = `${task.name} (${task.id}) [${task.status}${exit}]${wake} · showing ${formatBytes(logs.readBytes)} / ${formatBytes(logs.totalBytes)}${logs.truncated ? ` (truncated; full log: ${task.outputPath})` : ''}`;
 			const body = logs.text ? `${header}\n---\n${logs.text}` : `${header}\n(no output)`;
 			return {
 				content: [{ type: 'text', text: body }],
