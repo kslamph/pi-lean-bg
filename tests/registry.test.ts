@@ -240,11 +240,11 @@ describe('TaskRegistry', () => {
 		}
 	});
 
-	it('gives a helpful hint when passed a pi-subagents UUID', () => {
+	it('points to the Started id / bg_status for unknown ids', () => {
 		const reg = new TaskRegistry();
 		assert.throws(
 			() => reg.resolveTask('91ea3111-1234-4567-89ab-0123456789ab'),
-			/pi-subagents run UUID/,
+			/Unknown background task ID.*bg_status/,
 		);
 	});
 });

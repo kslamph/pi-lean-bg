@@ -28,7 +28,6 @@ import {
 const KILL_GRACE_MS = 3_000;
 const KILL_VERIFY_MS = 1_500;
 const KILL_POLL_MS = 25;
-const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export interface RegistryCallbacks {
 	onChange?: () => void;
@@ -138,12 +137,7 @@ export class TaskRegistry {
 				`Ambiguous task ID prefix "${query}" (matches: ${matches.map((m) => m.id).join(', ')}).`,
 			);
 		}
-		if (UUID_RE.test(query)) {
-			throw new Error(
-				`Unknown background task ID "${query}". That looks like a pi-subagents run UUID — use subagent / bg_wait for subagent runs.`,
-			);
-		}
-		throw new Error(`Unknown background task ID "${query}".`);
+		throw new Error(`Unknown background task ID "${query}". Use the id (or prefix) from Started "name" (id), or bg_status to list.`);
 	}
 
 	async startTask(
